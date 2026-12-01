@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AchievementChain</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ===== Top bar ===== -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">⛓</div>
+      <div>
+        <h1>AchievementChain</h1>
+        <p>Blockchain rewards &amp; credentials for students</p>
+      </div>
+    </div>
+    <div class="login">
+      <label for="account">Logged in as</label>
+      <select id="account"></select>
+      <span id="role" class="pill"></span>
+    </div>
+  </header>
+
+  <main>
+    <div class="demo-warning" role="note">
+      <strong>Local demo mode</strong>
+      <span>Accounts are Hardhat test identities; they are not real authenticated users.</span>
+    </div>
+
+    <!-- ===== Stats ===== -->
+    <section class="stats">
+      <div class="stat"><span>Students</span><b id="stat-students">0</b></div>
+      <div class="stat"><span>Points awarded</span><b id="stat-points">0</b></div>
+      <div class="stat"><span>Top student</span><b id="stat-top">–</b></div>
+      <div class="stat"><span>My points</span><b id="stat-mine">–</b></div>
+    </section>
+
+    <div class="grid dashboard-grid">
+      <!-- ===== Leaderboard ===== -->
+      <section class="card leaderboard-card">
+        <h2>🏆 Leaderboard</h2>
+        <p class="hint">Click a student to see their achievements.</p>
+        <div id="leaderboard"></div>
+      </section>
+
+      <!-- ===== Achievements of the selected student ===== -->
+      <section class="card achievements-card">
+        <h2 id="ach-title">Achievements</h2>
+        <div id="level"></div>
+        <div id="achievements"></div>
+      </section>
+    </div>
+
+    <section class="card activity-card">
+      <div class="section-heading">
+        <div>
+          <h2>Recent chain activity</h2>
+          <p class="hint">Public award and revocation events, ordered newest first.</p>
+        </div>
+        <button id="refresh-log" class="ghost-button" type="button">Refresh</button>
+      </div>
+      <div id="activity-log"></div>
+    </section>
+
+    <!-- ===== Issuer panel (visible only to issuers) ===== -->
+    <div class="grid" id="issuer-panel" hidden>
+      <section class="card">
+        <h2>➕ Register a student</h2>
+        <label>Student account</label>
+        <select id="reg-address"></select>
+        <label>Full name</label>
+        <input id="reg-name" placeholder="e.g. Hiba">
+        <button id="reg-btn">Register student</button>
+      </section>
+
+      <section class="card">
+        <h2>🎖 Award points</h2>
+        <label>Student</label>
+        <select id="award-student"></select>
+        <label>Activity</label>
+        <input id="award-title" placeholder="e.g. Blockchain Workshop">
+        <label>Category</label>
+        <select id="award-category">
+          <option>Workshop</option>
+          <option>Hackathon</option>
+          <option>Competition</option>
+          <option>Volunteering</option>
+        </select>
+        <label>Points (1 – 100)</label>
+        <input id="award-points" type="number" min="1" max="100" value="20">
+        <button id="award-btn">Award points</button>
+      </section>
+    </div>
+
+    <!-- ===== Admin panel (visible only to the admin) ===== -->
+    <section class="card" id="admin-panel" hidden>
+      <h2>🛡 Admin – manage issuers</h2>
+      <p class="hint">Issuers are the people allowed to register students and award points (teachers, club leaders).</p>
+      <div class="row">
+        <select id="issuer-address"></select>
+        <button id="issuer-add">Add issuer</button>
+        <button id="issuer-remove" class="danger">Remove issuer</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast"></div>
+
+  <footer>ENSIA · Introduction to Blockchain Lab · Local network only – points have no monetary value</footer>
+
+  <script src="ethers.umd.min.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
